@@ -47,7 +47,7 @@ const router = makeRouter([
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
-])
+], IS_ARTIFACT ? undefined : { basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/' })
 
 export default function App() {
   const status = useStore((s) => s.status)
