@@ -1,26 +1,26 @@
+import { ls } from '../lib/platform'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { Download, LogOut, RotateCcw, Trash2 } from 'lucide-react'
 import { deleteAthleteCompletely, resetDemo, saveProfile, signOut, uploadFile, useDB, useStore } from '../data/store'
 import { Avatar, Button, Card, PageHeader, Segmented, Select, TextField, toast } from '../components/ui'
 import { fullName } from '../lib/format'
+import { saveFile } from '../lib/platform'
+import { ask } from '../components/Confirm'
 import type { DB } from '../lib/types'
 
 type Theme = 'claro' | 'oscuro' | 'sistema'
 function applyTheme(t: Theme) {
-  if (t === 'sistema') localStorage.removeItem('pliegue:tema')
-  else localStorage.setItem('pliegue:tema', t)
+  if (t === 'sistema') ls.removeItem('pliegue:tema')
+  else ls.setItem('pliegue:tema', t)
   const dark = t === 'sistema' ? matchMedia('(prefers-color-scheme: dark)').matches : t === 'oscuro'
   document.documentElement.classList.toggle('dark', dark)
 }
 
-function downloadJson(data: unknown, name: string) {
-  const u = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }))
-  const a = document.createElement('a')
-  a.href = u
-  a.download = name
-  a.click()
-  URL.revokeObjectURL(u)
+async function downloadJson(data: unknown, name: string) {
+  const r = await saveFile(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), name)
+  if (r.ok) toast.ok('Archivo guardado')
+  else toast.error(r.reason!)
 }
 
 export default function Settings() {
@@ -28,7 +28,7 @@ export default function Settings() {
   const profile = useStore((s) => s.profile)!
   const kind = useStore((s) => s.backend?.kind)
   const [p, setP] = useState(profile)
-  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem('pliegue:tema') as Theme) || 'sistema')
+  const [theme, setTheme] = useState<Theme>(() => (ls.getItem('pliegue:tema') as Theme) || 'sistema')
   const [who, setWho] = useState(db.athletes[0]?.id ?? '')
   useEffect(() => setP(profile), [profile])
 
@@ -60,14 +60,13 @@ export default function Settings() {
       { exportado: new Date().toISOString(), atleta: a, mediciones: pick('measurements'), fotos: pick('photos'), planes: pick('plans'), pagos: pick('payments'), citas: pick('appointments'), notas: pick('notes') },
       `datos-${a.first_name.toLowerCase()}-${a.last_name.split(' ')[0]?.toLowerCase() ?? ''}.json`,
     )
-    toast.ok('Datos del atleta exportados')
   }
 
   async function deleteAthlete() {
     const a = db.athletes.find((x) => x.id === who)
     if (!a) return
-    const typed = prompt(`Vas a borrar para siempre a ${fullName(a)} con todas sus mediciones, fotos, pagos y citas.\n\nEscribe BORRAR para confirmar.`)
-    if (typed?.trim().toUpperCase() !== 'BORRAR') return
+    const ok = await ask({ title: `¿Borrar a ${fullName(a)}?`, body: 'Se borrarán para siempre sus mediciones, fotos, pagos, citas y notas.', confirm: 'Borrar todo', danger: true, typeToConfirm: 'BORRAR' })
+    if (!ok) return
     await deleteAthleteCompletely(a.id)
     setWho(db.athletes.find((x) => x.id !== a.id)?.id ?? '')
     toast.ok('Atleta y todos sus datos borrados')
@@ -141,7 +140,7 @@ export default function Settings() {
 
       <div className="flex flex-wrap gap-3">
         {kind === 'demo' && (
-          <Button variant="secondary" onClick={async () => { if (confirm('¿Restablecer la demo? Se perderán los cambios que hayas hecho.')) { await resetDemo(); toast.ok('Demo restablecida') } }}>
+          <Button variant="secondary" onClick={async () => { if (await ask({ title: '¿Restablecer la demo?', body: 'Se perderán los cambios que hayas hecho.', confirm: 'Restablecer' })) { await resetDemo(); toast.ok('Demo restablecida') } }}>
             <RotateCcw aria-hidden className="size-5" /> Restablecer la demo
           </Button>
         )}

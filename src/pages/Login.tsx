@@ -67,7 +67,7 @@ export default function Login() {
           </p>
         )}
         <p className="mt-10 text-sm text-ink-2">
-          Al usar la aplicación aceptas la <a className="underline text-accent-ink" href="/legal/privacidad">política de privacidad</a> y el <a className="underline text-accent-ink" href="/legal/aviso">aviso legal</a>.
+          La política de privacidad y el aviso legal están en Ajustes.
         </p>
       </section>
     </main>

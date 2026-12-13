@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { remove, save, useDB, useStore } from '../data/store'
+import { ask } from './Confirm'
 import { Button, Segmented, Select, Sheet, TextField, toast } from './ui'
 import { fmtTime, fmtWeekday, fullName, toISODate, uid } from '../lib/format'
 import type { Appointment, ApptType, Athlete } from '../lib/types'
@@ -37,7 +38,7 @@ export default function AppointmentSheet({ open, onClose, appointment, athleteId
     // Aviso de solape con otra cita
     const end = starts.getTime() + row.duration_min * 60000
     const clash = db.appointments.find((x) => x.id !== row.id && new Date(x.starts_at).getTime() < end && new Date(x.starts_at).getTime() + x.duration_min * 60000 > starts.getTime())
-    if (clash && !confirm(`Se solapa con otra cita a las ${fmtTime(clash.starts_at)}. ¿Guardar igualmente?`)) return
+    if (clash && !(await ask({ title: 'Las citas se solapan', body: `Ya hay una cita a las ${fmtTime(clash.starts_at)}.`, confirm: 'Guardar igualmente' }))) return
     try {
       await save('appointments', row)
       toast.ok(appointment ? 'Cita actualizada' : 'Cita programada')
@@ -59,7 +60,7 @@ export default function AppointmentSheet({ open, onClose, appointment, athleteId
               variant="ghost"
               className="text-bad"
               onClick={async () => {
-                if (!confirm('¿Cancelar y eliminar esta cita?')) return
+                if (!(await ask({ title: '¿Eliminar esta cita?', confirm: 'Eliminar cita', danger: true }))) return
                 await remove('appointments', appointment.id)
                 toast.ok('Cita eliminada')
                 onClose()

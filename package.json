@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:artefacto": "VITE_ARTIFACT=1 vite build --mode artefacto"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.2",

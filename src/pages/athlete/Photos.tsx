@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Camera, Images, Trash2 } from 'lucide-react'
 import { remove, useDB } from '../../data/store'
 import { Button, EmptyState, IconButton, Sheet, toast, useFileUrl } from '../../components/ui'
+import { ask } from '../../components/Confirm'
 import PhotoCapture from '../../components/PhotoCapture'
 import { VIEW_LABEL } from '../../lib/metrics'
 import { fmtDate } from '../../lib/format'
@@ -61,7 +62,7 @@ export default function Photos({ athlete: a }: { athlete: Athlete }) {
       <Sheet open={!!open} onClose={() => setOpen(null)} title={open ? `${VIEW_LABEL[open.view]} · ${fmtDate(open.taken_at)}` : ''}
         footer={open && (
           <IconButton label="Eliminar foto" className="text-bad" onClick={async () => {
-            if (!confirm('¿Eliminar esta foto?')) return
+            if (!(await ask({ title: '¿Eliminar esta foto?', confirm: 'Eliminar foto', danger: true }))) return
             await remove('photos', open.id)
             toast.ok('Foto eliminada')
             setOpen(null)

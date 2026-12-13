@@ -3,11 +3,14 @@ import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Build para el visor de artefactos de Claude: rutas relativas y sin service worker
+  base: mode === 'artefacto' ? './' : '/',
+  build: mode === 'artefacto' ? { outDir: 'dist-artefacto' } : undefined,
   plugins: [
     react(),
     tailwindcss(),
-    VitePWA({
+    mode !== 'artefacto' && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
@@ -41,4 +44,4 @@ export default defineConfig({
     }),
   ],
   test: { environment: 'jsdom' },
-} as never)
+}) as never)

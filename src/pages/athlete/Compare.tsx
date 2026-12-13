@@ -3,6 +3,7 @@ import { Download, FileText, GitCompare, Image as ImageIcon } from 'lucide-react
 import { fileUrl, useDB, useStore } from '../../data/store'
 import { Button, Card, EmptyState, Segmented, Select, cx, toast } from '../../components/ui'
 import { Delta } from '../../components/metrics'
+import { IS_ARTIFACT } from '../../lib/platform'
 import PhotoCompare from '../../components/PhotoCompare'
 import { ALL_METRICS, VIEW_LABEL, headlineMetrics, type MetricGroup } from '../../lib/metrics'
 import { formulaById } from '../../lib/formulas'
@@ -56,7 +57,7 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
   async function exportImg() {
     setBusy('img')
     try {
-      const { shareImage, download } = await import('../../lib/export')
+      const { shareImage, saveFile } = await import('../../lib/export')
       const blob = await shareImage({
         athlete: a,
         a: A!,
@@ -69,9 +70,14 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
         metrics: headlineMetrics(a.goal).slice(0, 3),
       })
       const file = new File([blob], `antes-despues-${a.first_name.toLowerCase()}.jpg`, { type: 'image/jpeg' })
-      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] }).catch(() => download(blob, file.name))
-      else download(blob, file.name)
-      toast.ok('Imagen exportada')
+      if (!IS_ARTIFACT && navigator.canShare?.({ files: [file] })) {
+        await navigator.share({ files: [file] }).catch(() => saveFile(blob, file.name))
+        toast.ok('Imagen exportada')
+      } else {
+        const r = await saveFile(blob, file.name)
+        if (r.ok) toast.ok('Imagen guardada')
+        else toast.error(r.reason!)
+      }
     } catch (e) {
       toast.error('No se pudo crear la imagen: ' + (e as Error).message)
     } finally {
@@ -82,7 +88,7 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
   async function exportPdf() {
     setBusy('pdf')
     try {
-      const { reportPdf, download } = await import('../../lib/export')
+      const { reportPdf, saveFile } = await import('../../lib/export')
       const blob = await reportPdf({
         athlete: a,
         a: A!,
@@ -91,8 +97,9 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
         logoUrl: profile?.logo_path ? await fileUrl(profile.logo_path).catch(() => null) : null,
         photos: pathA && pathB ? { before: await fileUrl(pathA), after: await fileUrl(pathB) } : undefined,
       })
-      download(blob, `informe-${a.first_name.toLowerCase()}-${B!.measured_at}.pdf`)
-      toast.ok('Informe PDF descargado')
+      const r = await saveFile(blob, `informe-${a.first_name.toLowerCase()}-${B!.measured_at}.pdf`)
+      if (r.ok) toast.ok('Informe PDF guardado')
+      else toast.error(r.reason!)
     } catch (e) {
       toast.error('No se pudo crear el PDF: ' + (e as Error).message)
     } finally {

@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { del, get, set } from 'idb-keyval'
+import { kv } from '../lib/platform'
+const { get, set, del } = kv
 import type { DB, Profile, TableName } from '../lib/types'
 
 export interface Backend {

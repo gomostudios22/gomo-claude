@@ -1,5 +1,8 @@
+import { ls } from './lib/platform'
 import { lazy, Suspense, useEffect } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider } from 'react-router'
+import { createBrowserRouter, createMemoryRouter, Navigate, RouterProvider } from 'react-router'
+import { IS_ARTIFACT } from './lib/platform'
+import { ConfirmHost } from './components/Confirm'
 import Layout from './components/Layout'
 import { Skeleton, Toaster } from './components/ui'
 import { startDemo, startSupabase, useStore } from './data/store'
@@ -25,7 +28,8 @@ const Loading = () => (
 )
 const s = (el: React.ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>
 
-const router = createBrowserRouter([
+const makeRouter = IS_ARTIFACT ? createMemoryRouter : createBrowserRouter
+const router = makeRouter([
   {
     element: <Layout />,
     children: [
@@ -50,7 +54,7 @@ export default function App() {
   const hasBackend = useStore((s) => !!s.backend)
 
   useEffect(() => {
-    if (localStorage.getItem('pliegue:modo') === 'demo') void startDemo()
+    if (ls.getItem('pliegue:modo') === 'demo') void startDemo()
     else if (supabase)
       supabase.auth.getSession().then(({ data }) => {
         if (data.session) void startSupabase(data.session.user.id)
@@ -60,6 +64,7 @@ export default function App() {
   return (
     <>
       {!hasBackend || status === 'idle' ? <Login /> : status === 'error' ? <Login /> : status === 'loading' ? <Loading /> : <RouterProvider router={router} />}
+      <ConfirmHost />
       <Toaster />
     </>
   )

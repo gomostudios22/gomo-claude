@@ -1,8 +1,10 @@
+import { ls } from '../lib/platform'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { ArrowLeft, Calculator, Copy, Trash2 } from 'lucide-react'
 import { remove, save, useDB, useStore } from '../data/store'
 import { Button, Card, EmptyState, IconButton, NumberField, Segmented, TextArea, TextField, cx, toast } from '../components/ui'
+import { ask } from '../components/Confirm'
 import { Delta } from '../components/metrics'
 import { COMPOSITION, GIRTHS, METHOD_LABEL, SKINFOLDS, type MetricDef, type MetricGroup } from '../lib/metrics'
 import { FORMULAS, ageAt, bodyFat, crossValidate, formulaById, validate, withDerived } from '../lib/formulas'
@@ -41,7 +43,7 @@ export default function MeasurementForm() {
   }
 
   const [m, setM] = useState<Measurement>(() => {
-    const raw = localStorage.getItem(draftKey)
+    const raw = ls.getItem(draftKey)
     if (raw) {
       try {
         return JSON.parse(raw) as Measurement
@@ -51,7 +53,7 @@ export default function MeasurementForm() {
     }
     return existing ?? blank()
   })
-  const [restored] = useState(() => !!localStorage.getItem(draftKey))
+  const [restored] = useState(() => !!ls.getItem(draftKey))
   const [step, setStep] = useState<Step>('datos')
   const [busy, setBusy] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
@@ -59,7 +61,7 @@ export default function MeasurementForm() {
   // Autoguardado del borrador en cada cambio
   useEffect(() => {
     const dirty = JSON.stringify(m) !== JSON.stringify(existing ?? null)
-    if (dirty) localStorage.setItem(draftKey, JSON.stringify(m))
+    if (dirty) ls.setItem(draftKey, JSON.stringify(m))
   }, [m, draftKey, existing])
 
   useEffect(() => {
@@ -117,7 +119,7 @@ export default function MeasurementForm() {
   }
 
   function discardDraft() {
-    localStorage.removeItem(draftKey)
+    ls.removeItem(draftKey)
     setM(existing ?? blank())
     toast.ok('Borrador descartado')
   }
@@ -128,7 +130,7 @@ export default function MeasurementForm() {
     setBusy(true)
     try {
       await save('measurements', final)
-      localStorage.removeItem(draftKey)
+      ls.removeItem(draftKey)
       toast.ok('Medición guardada')
       nav(`/atletas/${athlete!.id}?tab=comparativas`, { replace: true })
     } catch (e) {
@@ -139,9 +141,9 @@ export default function MeasurementForm() {
   }
 
   async function del() {
-    if (!existing || !confirm('¿Eliminar esta medición? No se puede deshacer.')) return
+    if (!existing || !(await ask({ title: '¿Eliminar esta medición?', body: 'No se puede deshacer.', confirm: 'Eliminar medición', danger: true }))) return
     await remove('measurements', existing.id)
-    localStorage.removeItem(draftKey)
+    ls.removeItem(draftKey)
     toast.ok('Medición eliminada')
     nav(`/atletas/${athlete!.id}?tab=mediciones`, { replace: true })
   }

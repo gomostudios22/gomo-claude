@@ -3,7 +3,8 @@ import { Link, useSearchParams } from 'react-router'
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { Check, ChevronLeft, ChevronRight, Download, MessageCircle } from 'lucide-react'
 import { useDB } from '../data/store'
-import { Button, Card, EmptyState, IconButton, PageHeader, PaymentBadge, Segmented, cx } from '../components/ui'
+import { Button, Card, EmptyState, IconButton, PageHeader, PaymentBadge, Segmented, cx, toast } from '../components/ui'
+import { saveFile } from '../lib/platform'
 import { useThemeColors } from '../components/metrics'
 import { markPaid, paymentReminder } from './athlete/PlanPayments'
 import { PAY_METHOD_LABEL } from '../lib/metrics'
@@ -43,19 +44,15 @@ export default function Billing() {
     return out
   }, [db.payments])
 
-  function exportCsv() {
+  async function exportCsv() {
     const rows: (string | number)[][] = [['Atleta', 'Concepto', 'Importe (EUR)', 'Vencimiento', 'Estado', 'Fecha de pago', 'Método']]
     for (const p of [...db.payments].sort((a, b) => a.due_date.localeCompare(b.due_date))) {
       const a = athleteById(db, p.athlete_id)
       rows.push([a ? fullName(a) : '', p.concept, p.amount.toFixed(2).replace('.', ','), p.due_date, effectiveStatus(p), p.paid_at ?? '', PAY_METHOD_LABEL[p.method]])
     }
-    const blob = new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' })
-    const u = URL.createObjectURL(blob)
-    const el = document.createElement('a')
-    el.href = u
-    el.download = `cobros-${new Date().toISOString().slice(0, 10)}.csv`
-    el.click()
-    URL.revokeObjectURL(u)
+    const r = await saveFile(new Blob([toCsv(rows)], { type: 'text/csv;charset=utf-8' }), `cobros-${new Date().toISOString().slice(0, 10)}.csv`)
+    if (r.ok) toast.ok('CSV guardado')
+    else toast.error(r.reason!)
   }
 
   const row = (p: Payment) => {

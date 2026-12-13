@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react'
-import { del, get, set } from 'idb-keyval'
+import { kv, ls } from '../lib/platform'
+const { get, set, del } = kv
 import type { DB, Profile, TableName } from '../lib/types'
 import { EMPTY_DB, demoBackend, supabase, supabaseBackend, type Backend } from './backend'
 
@@ -54,14 +55,14 @@ export async function start(backend: Backend) {
 }
 
 export async function startDemo() {
-  localStorage.setItem('pliegue:modo', 'demo')
+  ls.setItem('pliegue:modo', 'demo')
   await start(demoBackend())
 }
 
 export async function signOut() {
   const b = state.backend
   if (b) await del(cacheKey(b))
-  localStorage.removeItem('pliegue:modo')
+  ls.removeItem('pliegue:modo')
   if (b?.kind === 'supabase') await supabase?.auth.signOut()
   setState({ backend: null, db: EMPTY_DB, profile: null, status: 'idle' })
 }

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Check, MessageCircle, Plus, Wallet } from 'lucide-react'
 import { remove, save, useDB, useStore } from '../../data/store'
 import { Button, Card, EmptyState, PaymentBadge, Segmented, Sheet, TextField, toast } from '../../components/ui'
+import { ask } from '../../components/Confirm'
 import { PAY_METHOD_LABEL, PLAN_LABEL } from '../../lib/metrics'
 import { fmtDate, fmtEur, todayISO, uid, waLink } from '../../lib/format'
 import { effectiveStatus } from '../../lib/selectors'
@@ -141,7 +142,7 @@ export default function PlanPayments({ athlete: a }: { athlete: Athlete }) {
         footer={
           <div className="flex gap-3">
             {payOpen !== 'new' && payF && (
-              <Button variant="ghost" className="text-bad" onClick={async () => { if (!confirm('¿Eliminar este pago?')) return; await remove('payments', payF.id); toast.ok('Pago eliminado'); setPayOpen(null) }}>
+              <Button variant="ghost" className="text-bad" onClick={async () => { if (!(await ask({ title: '¿Eliminar este pago?', confirm: 'Eliminar pago', danger: true }))) return; await remove('payments', payF.id); toast.ok('Pago eliminado'); setPayOpen(null) }}>
                 Eliminar
               </Button>
             )}

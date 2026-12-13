@@ -9,11 +9,20 @@
     <meta name="theme-color" content="#1A1A1A" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Mediciones, evolución, cobros y agenda de tus atletas." />
     <title>Pliegue</title>
+    <meta name="claude:search" content="Aplicación móvil de consulta para un nutricionista deportivo: atletas, mediciones de composición corporal y pliegues con cálculo del porcentaje de grasa, fotos antes y después, cobros y agenda. Se registra una medición por pasos, se compara la evolución en gráficas y se exporta un informe. Interfaz crema y grafito con acento azul, con datos ficticios de demostración." />
     <script>
       (function () {
-        var t = localStorage.getItem('pliegue:tema');
-        var dark = t ? t === 'oscuro' : matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) document.documentElement.classList.add('dark');
+        var root = document.documentElement;
+        var t = null;
+        try { t = localStorage.getItem('pliegue:tema'); } catch (e) {}
+        function apply() {
+          var v = root.getAttribute('data-theme');
+          var dark = t ? t === 'oscuro' : v ? v === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          root.classList.toggle('dark', dark);
+        }
+        apply();
+        // El visor de Claude puede fijar data-theme en la raíz
+        new MutationObserver(apply).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
       })();
     </script>
   </head>

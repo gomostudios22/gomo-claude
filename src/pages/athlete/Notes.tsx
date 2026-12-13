@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Trash2 } from 'lucide-react'
 import { remove, save, useDB, useStore } from '../../data/store'
 import { Button, Card, IconButton, TextArea, toast } from '../../components/ui'
+import { ask } from '../../components/Confirm'
 import { fmtDate, uid } from '../../lib/format'
 import type { Athlete } from '../../lib/types'
 
@@ -36,7 +37,7 @@ export default function Notes({ athlete: a }: { athlete: Athlete }) {
                   <p className="text-xs text-ink-2 font-semibold">{fmtDate(n.created_at)}</p>
                   <p className="mt-1 whitespace-pre-wrap">{n.body}</p>
                 </div>
-                <IconButton label="Eliminar nota" onClick={async () => { if (confirm('¿Eliminar esta nota?')) { await remove('notes', n.id); toast.ok('Nota eliminada') } }}>
+                <IconButton label="Eliminar nota" onClick={async () => { if (await ask({ title: '¿Eliminar esta nota?', confirm: 'Eliminar nota', danger: true })) { await remove('notes', n.id); toast.ok('Nota eliminada') } }}>
                   <Trash2 className="size-5" />
                 </IconButton>
               </Card>
