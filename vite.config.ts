@@ -1,0 +1,44 @@
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { VitePWA } from 'vite-plugin-pwa'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['icon.svg'],
+      manifest: {
+        name: 'Pliegue · Consulta de nutrición deportiva',
+        short_name: 'Pliegue',
+        description: 'Mediciones, evolución, cobros y agenda de tus atletas.',
+        lang: 'es-ES',
+        theme_color: '#1A1A1A',
+        background_color: '#F5F3E7',
+        display: 'standalone',
+        orientation: 'portrait',
+        start_url: '/',
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        navigateFallback: '/index.html',
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        runtimeCaching: [
+          {
+            // Lecturas de Supabase: red primero, caché si no hay conexión
+            urlPattern: ({ url }) => url.hostname.endsWith('.supabase.co') && url.pathname.startsWith('/rest/'),
+            handler: 'NetworkFirst',
+            options: { cacheName: 'supabase-rest', networkTimeoutSeconds: 4 },
+          },
+        ],
+      },
+    }),
+  ],
+  test: { environment: 'jsdom' },
+} as never)
