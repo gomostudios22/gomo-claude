@@ -132,7 +132,7 @@ export function NumberField({ label, unit, value, onChange, previous, error, hin
           autoFocus={autoFocus}
           aria-invalid={!!error || undefined}
           aria-describedby={describe}
-          className="num w-full bg-transparent py-3 text-2xl font-extrabold tracking-tight text-ink focus:outline-none placeholder:text-ink-2/50 placeholder:font-light"
+          className="num w-full bg-transparent py-3 text-2xl font-extrabold tracking-tight text-ink outline-none focus-visible:outline-none placeholder:text-ink-2/50 placeholder:font-light"
           placeholder={previous != null ? previous.toLocaleString('es-ES') : '0'}
           value={text}
           onChange={(e) => {
