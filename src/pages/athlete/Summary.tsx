@@ -54,11 +54,11 @@ export default function Summary({ athlete: a }: { athlete: Athlete }) {
         ))}
       </div>
 
-      <Card className="p-4">
+      <Card className="p-5">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <h2 className="font-extrabold">Evolución</h2>
+          <h2 className="text-xl font-bold">Evolución</h2>
           <label className="sr-only" htmlFor="metrica">Métrica</label>
-          <select id="metrica" value={`${sel.group}:${sel.key}`} onChange={(e) => { const [g, k] = e.target.value.split(':'); setSel({ group: g as MetricGroup, key: k }) }} className="min-h-11 rounded-md border border-control bg-surface px-3 font-semibold max-w-[60%]">
+          <select id="metrica" value={`${sel.group}:${sel.key}`} onChange={(e) => { const [g, k] = e.target.value.split(':'); setSel({ group: g as MetricGroup, key: k }) }} className="min-h-11 rounded-full border border-control bg-surface px-4 font-semibold max-w-[60%]">
             {(['composition', 'girths', 'skinfolds'] as const).map((g) => (
               <optgroup key={g} label={GROUP_LABEL[g]}>
                 {available.filter((d) => d.group === g).map((d) => (
@@ -73,8 +73,8 @@ export default function Summary({ athlete: a }: { athlete: Athlete }) {
         </Suspense>
       </Card>
 
-      <Card className="p-4">
-        <h2 className="font-extrabold mb-2">Datos personales</h2>
+      <Card className="p-5">
+        <h2 className="text-xl font-bold mb-2">Datos personales</h2>
         <dl className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm">
           {[
             ['Fecha de nacimiento', fmtDate(a.birth_date)],

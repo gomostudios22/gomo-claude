@@ -29,20 +29,23 @@ export default function Layout() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-ink text-bg px-4 py-3 rounded-md">
         Saltar al contenido
       </a>
-      <aside className="hidden lg:flex flex-col gap-1 border-r border-line p-4 sticky top-0 h-dvh">
-        <div className="px-3 py-4 mb-2">
-          <p className="text-xl font-extrabold tracking-tight">Pliegue</p>
-          <p className="text-sm text-ink-2 truncate">{profile?.business_name || 'Tu consulta'}</p>
+      <aside className="dark hidden lg:flex flex-col gap-1 bg-night text-ink p-4 sticky top-0 h-dvh overflow-hidden">
+        <div aria-hidden className="contours absolute inset-0 opacity-40 pointer-events-none" />
+        <div className="relative px-3 py-5 mb-3">
+          <p className="font-display text-[1.7rem] font-extrabold tracking-tight leading-none">
+            pliegue<span className="text-lime">.</span>
+          </p>
+          <p className="text-sm text-ink-2 truncate mt-1">{profile?.business_name || 'Tu consulta'}</p>
         </div>
-        <nav aria-label="Principal" className="flex flex-col gap-1">
+        <nav aria-label="Principal" className="relative flex flex-col gap-1">
           {NAV.map(({ to, label, icon: Icon, end }) => (
-            <NavLink key={to} to={to} end={end} className={({ isActive }) => cx('flex items-center gap-3 min-h-11 px-3 rounded-md font-semibold transition-colors', isActive ? 'bg-ink text-bg' : 'text-ink hover:bg-surface-2')}>
+            <NavLink key={to} to={to} end={end} className={({ isActive }) => cx('flex items-center gap-3 min-h-12 px-3 rounded-full font-semibold transition-colors', isActive ? 'bg-lime text-night' : 'text-ink-2 hover:text-ink hover:bg-white/8')}>
               <Icon aria-hidden className="size-5" />
               {label}
             </NavLink>
           ))}
         </nav>
-        {demo && <p className="mt-auto text-xs text-ink-2 px-3">Modo demostración: datos ficticios guardados solo en este navegador.</p>}
+        {demo && <p className="relative mt-auto text-xs text-ink-2 px-3">Modo demostración: datos ficticios guardados solo en este navegador.</p>}
       </aside>
 
       <div className="min-w-0">
@@ -51,25 +54,19 @@ export default function Layout() {
             <WifiOff aria-hidden className="size-4" /> Sin conexión. Puedes consultar los datos guardados.
           </div>
         )}
-        <main id="main" className={cx('mx-auto max-w-5xl px-4 lg:px-8', focusMode ? 'pb-8' : 'pb-28 lg:pb-12')}>
+        <main id="main" className={cx('mx-auto max-w-5xl px-4 lg:px-8', focusMode ? 'pb-8' : 'pb-32 lg:pb-12')}>
           <Outlet />
         </main>
       </div>
 
       {!focusMode && (
-        <nav aria-label="Principal" className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-bg/95 backdrop-blur border-t border-line pb-safe">
-          <ul className="grid grid-cols-5">
+        <nav aria-label="Principal" className="dark lg:hidden fixed bottom-3 inset-x-3 z-40 rounded-full bg-night/95 backdrop-blur-md text-ink shadow-2 ring-1 ring-white/10 mb-[env(safe-area-inset-bottom)]">
+          <ul className="grid grid-cols-5 p-1.5">
             {NAV.map(({ to, label, icon: Icon, end }) => (
               <li key={to}>
-                <NavLink to={to} end={end} className={({ isActive }) => cx('flex flex-col items-center justify-center gap-0.5 min-h-16 text-xs font-semibold transition-colors', isActive ? 'text-ink' : 'text-ink-2')}>
-                  {({ isActive }) => (
-                    <>
-                      <span className={cx('grid place-items-center h-8 w-14 rounded-full transition-colors', isActive && 'bg-ink text-bg')}>
-                        <Icon aria-hidden className="size-5" />
-                      </span>
-                      {label}
-                    </>
-                  )}
+                <NavLink to={to} end={end} className={({ isActive }) => cx('flex flex-col items-center justify-center gap-0.5 min-h-14 rounded-full text-[0.7rem] font-semibold transition-all duration-300', isActive ? 'bg-lime text-night' : 'text-ink-2 hover:text-ink')}>
+                  <Icon aria-hidden className="size-5" />
+                  {label}
                 </NavLink>
               </li>
             ))}

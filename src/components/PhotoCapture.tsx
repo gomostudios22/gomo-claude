@@ -28,10 +28,10 @@ export function FramingGuide({ view }: { view: PhotoView }) {
         )}
         <rect x="118" y="366" width="64" height="12" rx="3" fill="#7FA0FF" fillOpacity="0.5" stroke="none" />
       </g>
-      <text x="150" y="36" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="Manrope, sans-serif" fontWeight="600">
+      <text x="150" y="36" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="Geist Variable, sans-serif" fontWeight="600">
         Cabeza bajo esta línea
       </text>
-      <text x="150" y="394" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="Manrope, sans-serif" fontWeight="600">
+      <text x="150" y="394" textAnchor="middle" fill="#FFFFFF" fontSize="11" fontFamily="Geist Variable, sans-serif" fontWeight="600">
         Pies sobre la marca
       </text>
     </svg>
@@ -164,7 +164,7 @@ export default function PhotoCapture({ open, onClose, athleteId }: { open: boole
           {preview ? (
             <img src={preview} alt={`Vista previa ${VIEW_LABEL[view]}`} className="absolute inset-0 w-full h-full object-cover" />
           ) : camError ? (
-            <p className="absolute inset-0 grid place-items-center p-6 text-center text-[#F5F3E7] font-semibold">{camError}</p>
+            <p className="absolute inset-0 grid place-items-center p-6 text-center text-white font-semibold">{camError}</p>
           ) : (
             <video ref={video} autoPlay playsInline muted className="absolute inset-0 w-full h-full object-cover" />
           )}

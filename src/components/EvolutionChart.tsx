@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceDot } from 'recharts'
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis, ReferenceDot } from 'recharts'
 import { Table2, LineChart as LineIcon } from 'lucide-react'
 import { metricByKey, type MetricGroup } from '../lib/metrics'
 import { fmtDate, fmtDateShort, fmtNum, fmtSigned } from '../lib/format'
@@ -64,7 +64,17 @@ export default function EvolutionChart({ measurements, group, mkey, height = 220
       ) : (
         <div style={{ height }} className="mt-2 -ml-2" role="img" aria-label={`Evolución de ${def.label}: de ${fmtNum(first.v, def.decimals)} a ${fmtNum(last.v, def.decimals)} ${def.unit}`}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data} margin={{ top: 16, right: 40, bottom: 4, left: 0 }}>
+            <AreaChart data={data} margin={{ top: 16, right: 40, bottom: 4, left: 0 }}>
+              <defs>
+                <linearGradient id="evo-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={c.accent2} stopOpacity={0.35} />
+                  <stop offset="100%" stopColor={c.accent} stopOpacity={0} />
+                </linearGradient>
+                <linearGradient id="evo-stroke" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor={c.accent} />
+                  <stop offset="100%" stopColor={c.accent2} />
+                </linearGradient>
+              </defs>
               <CartesianGrid stroke={c.grid} vertical={false} />
               <XAxis dataKey="date" tickFormatter={fmtDateShort} tick={{ fill: c.ink2, fontSize: 12 }} axisLine={{ stroke: c.line }} tickLine={false} minTickGap={24} />
               <YAxis allowDecimals={false} domain={[Math.floor(Math.min(...vals) - pad), Math.ceil(Math.max(...vals) + pad)]} tick={{ fill: c.ink2, fontSize: 12 }} axisLine={false} tickLine={false} width={40} tickFormatter={(v: number) => fmtNum(v, Number.isInteger(v) ? 0 : 1)} />
@@ -75,7 +85,7 @@ export default function EvolutionChart({ measurements, group, mkey, height = 220
                   const p = payload[0].payload as { date: string; v: number }
                   const i = data.findIndex((d) => d.date === p.date)
                   return (
-                    <div className="rounded-md bg-ink text-bg px-3 py-2 text-sm shadow-2 num">
+                    <div className="rounded-lg bg-ink text-bg px-3 py-2 text-sm shadow-2 num">
                       <div className="font-semibold">{fmtDate(p.date)}</div>
                       <div>
                         {fmtNum(p.v, def.decimals)} {def.unit}
@@ -85,9 +95,9 @@ export default function EvolutionChart({ measurements, group, mkey, height = 220
                   )
                 }}
               />
-              <Line type="monotone" dataKey="v" stroke={c.accent} strokeWidth={2} dot={{ r: 4, fill: c.accent, stroke: c.surface, strokeWidth: 2 }} activeDot={{ r: 6, stroke: c.surface, strokeWidth: 2 }} isAnimationActive={!matchMedia('(prefers-reduced-motion: reduce)').matches} />
-              <ReferenceDot x={last.date} y={last.v} r={0} label={{ value: fmtNum(last.v, def.decimals), position: 'right', fill: c.ink, fontSize: 13, fontWeight: 800 }} />
-            </LineChart>
+              <Area type="monotone" dataKey="v" stroke="url(#evo-stroke)" strokeWidth={3} fill="url(#evo-fill)" dot={{ r: 4, fill: c.accent2, stroke: c.surface, strokeWidth: 2 }} activeDot={{ r: 6, stroke: c.surface, strokeWidth: 2 }} isAnimationActive={!matchMedia('(prefers-reduced-motion: reduce)').matches} />
+              <ReferenceDot x={last.date} y={last.v} r={0} label={{ value: fmtNum(last.v, def.decimals), position: 'right', fill: c.ink, fontSize: 14, fontWeight: 700, fontFamily: 'Bricolage Grotesque Variable' }} />
+            </AreaChart>
           </ResponsiveContainer>
         </div>
       )}

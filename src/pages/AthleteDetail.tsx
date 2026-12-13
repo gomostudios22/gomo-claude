@@ -57,33 +57,41 @@ export default function AthleteDetail() {
           </IconButton>
           <div className="flex-1" />
           {a.phone && (
-            <a href={waLink(a.phone, `Hola ${a.first_name}, `)} target="_blank" rel="noreferrer" aria-label={`Escribir a ${a.first_name} por WhatsApp`} title="WhatsApp" className="size-11 grid place-items-center rounded-md hover:bg-surface-2">
+            <a href={waLink(a.phone, `Hola ${a.first_name}, `)} target="_blank" rel="noreferrer" aria-label={`Escribir a ${a.first_name} por WhatsApp`} title="WhatsApp" className="size-11 grid place-items-center rounded-full hover:bg-surface-2">
               <MessageCircle className="size-5" />
             </a>
           )}
-          <Link to={`/atletas/${a.id}/medir`} className="hidden lg:inline-flex items-center gap-2 min-h-11 px-4 mr-1 rounded-md bg-accent text-on-accent font-semibold">
+          <Link to={`/atletas/${a.id}/medir`} className="hidden lg:inline-flex items-center gap-2 min-h-11 px-5 mr-1 rounded-full bg-hero text-white font-semibold shadow-glow lift">
             <Ruler aria-hidden className="size-5" /> Nueva medición
           </Link>
-          <Link to={`/atletas/${a.id}/editar`} aria-label="Editar ficha" title="Editar ficha" className="size-11 grid place-items-center rounded-md hover:bg-surface-2">
+          <Link to={`/atletas/${a.id}/editar`} aria-label="Editar ficha" title="Editar ficha" className="size-11 grid place-items-center rounded-full hover:bg-surface-2">
             <Pencil className="size-5" />
           </Link>
         </div>
-        <div className="flex items-center gap-4 mt-1">
-          <Avatar name={fullName(a)} path={a.photo_path} size={64} />
-          <div className="min-w-0 flex-1">
-            <h1 className="text-2xl font-extrabold tracking-tight leading-tight">{fullName(a)}</h1>
-            <p className="text-ink-2 text-sm">
-              {ageAt(a.birth_date)} años · {a.sport || 'Sin deporte'} · {LEVEL_LABEL[a.level]}
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-2 items-center">
-              <span className="rounded-full bg-ink text-bg text-xs font-semibold px-2.5 py-1">{GOAL_LABEL[a.goal]}</span>
-              <PaymentBadge status={athletePayStatus(db, a.id)} small />
-              {!a.active && <span className="text-xs font-semibold text-ink-2">Inactivo</span>}
+        <div className="dark relative overflow-hidden mt-2 rounded-xl bg-night text-ink p-5 sm:p-6 shadow-2">
+          <div aria-hidden className="contours absolute inset-0 opacity-60" />
+          <div aria-hidden className="absolute -right-16 -top-20 size-60 rounded-full bg-[#7b4dff]/45 blur-3xl" />
+          <div className="relative flex items-center gap-4">
+            <span className="rounded-full p-[3px] bg-gradient-to-br from-lime via-accent to-hot shrink-0">
+              <span className="block rounded-full ring-3 ring-night">
+                <Avatar name={fullName(a)} path={a.photo_path} size={72} />
+              </span>
+            </span>
+            <div className="min-w-0 flex-1">
+              <h1 className="text-3xl sm:text-4xl font-extrabold leading-[0.95]">{fullName(a)}</h1>
+              <p className="text-ink-2 text-sm mt-1">
+                {ageAt(a.birth_date)} años · {a.sport || 'Sin deporte'} · {LEVEL_LABEL[a.level]}
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2 items-center">
+                <span className="rounded-full bg-lime text-night text-xs font-bold px-2.5 py-1">{GOAL_LABEL[a.goal]}</span>
+                <PaymentBadge status={athletePayStatus(db, a.id)} small />
+                {!a.active && <span className="text-xs font-semibold text-ink-2">Inactivo</span>}
+              </div>
             </div>
           </div>
         </div>
         {(a.allergies || a.injuries) && (
-          <p className="mt-3 text-sm rounded-md bg-warn-bg text-warn px-3 py-2 font-semibold">
+          <p className="mt-3 text-sm rounded-lg bg-warn-bg text-warn px-3 py-2 font-semibold">
             {[a.allergies && `Alergias: ${a.allergies}`, a.injuries && `Lesiones: ${a.injuries}`].filter(Boolean).join(' · ')}
           </p>
         )}
@@ -104,7 +112,7 @@ export default function AthleteDetail() {
       </div>
 
       {/* Acción principal siempre a mano */}
-      <Link to={`/atletas/${a.id}/medir`} className="lg:hidden fixed right-4 bottom-24 z-30 inline-flex items-center gap-2 h-14 pl-5 pr-6 rounded-full bg-accent text-on-accent font-semibold shadow-2 active:scale-95 transition">
+      <Link to={`/atletas/${a.id}/medir`} className="lg:hidden fixed right-4 bottom-[6.5rem] z-30 inline-flex items-center gap-2 h-14 pl-5 pr-6 rounded-full bg-hero text-white font-semibold shadow-glow active:scale-95 transition">
         <Ruler aria-hidden className="size-5" /> Medir
       </Link>
     </div>

@@ -14,12 +14,12 @@ export function Button({ variant = 'primary', size = 'md', className, ...p }: Bu
     <button
       {...p}
       className={cx(
-        'inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[background,transform,opacity] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none',
+        'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background,transform,opacity,box-shadow] active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none',
         size === 'lg' ? 'min-h-14 px-6 text-base' : 'min-h-11 px-4 text-sm',
-        variant === 'primary' && 'bg-accent text-on-accent hover:brightness-110',
+        variant === 'primary' && 'bg-accent text-on-accent shadow-glow hover:brightness-110',
         variant === 'secondary' && 'bg-surface text-ink border border-control hover:bg-surface-2',
         variant === 'ghost' && 'text-ink hover:bg-surface-2',
-        variant === 'danger' && 'bg-bad text-white dark:text-[#1A1A1A] hover:brightness-110',
+        variant === 'danger' && 'bg-bad text-white dark:text-[#0c0d1f] hover:brightness-110',
         className,
       )}
     />
@@ -27,12 +27,12 @@ export function Button({ variant = 'primary', size = 'md', className, ...p }: Bu
 }
 
 export function IconButton({ label, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
-  return <button {...p} aria-label={label} title={label} className={cx('inline-grid place-items-center size-11 rounded-md text-ink hover:bg-surface-2 active:scale-95 transition', className)} />
+  return <button {...p} aria-label={label} title={label} className={cx('inline-grid place-items-center size-11 rounded-full text-ink hover:bg-surface-2 active:scale-95 transition', className)} />
 }
 
 /* ---------- Tarjeta ---------- */
 export function Card({ className, children, as: As = 'section' }: { className?: string; children: ReactNode; as?: 'section' | 'div' | 'article' }) {
-  return <As className={cx('bg-surface rounded-lg border border-line shadow-1', className)}>{children}</As>
+  return <As className={cx('bg-surface rounded-lg border border-line/70 shadow-1', className)}>{children}</As>
 }
 
 /* ---------- Campos ---------- */
@@ -92,7 +92,7 @@ export function Segmented<T extends string>({ label, value, options, onChange, h
       <legend className={cx('text-sm font-semibold mb-1.5', hideLabel && 'sr-only')}>{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map(([v, l]) => (
-          <label key={v} className={cx('min-h-11 px-4 inline-flex items-center rounded-full border cursor-pointer text-sm font-semibold transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent has-[:focus-visible]:outline-offset-2', value === v ? 'bg-ink text-bg border-ink' : 'bg-surface border-control text-ink hover:bg-surface-2')}>
+          <label key={v} className={cx('min-h-11 px-4 inline-flex items-center rounded-full border cursor-pointer text-sm font-semibold transition has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent has-[:focus-visible]:outline-offset-2', value === v ? 'bg-ink text-bg border-ink shadow-1' : 'bg-surface border-control text-ink hover:bg-surface-2')}>
             <input type="radio" className="sr-only" checked={value === v} onChange={() => onChange(v)} />
             {l}
           </label>
@@ -132,7 +132,7 @@ export function NumberField({ label, unit, value, onChange, previous, error, hin
           autoFocus={autoFocus}
           aria-invalid={!!error || undefined}
           aria-describedby={describe}
-          className="num w-full bg-transparent py-3 text-2xl font-extrabold tracking-tight text-ink outline-none focus-visible:outline-none placeholder:text-ink-2/50 placeholder:font-light"
+          className="num font-display w-full bg-transparent py-3 text-2xl font-bold tracking-tight text-ink outline-none focus-visible:outline-none placeholder:text-ink-2/50 placeholder:font-light"
           placeholder={previous != null ? previous.toLocaleString('es-ES') : '0'}
           value={text}
           onChange={(e) => {
@@ -181,8 +181,8 @@ export function PaymentBadge({ status, small }: { status: PayStatus | 'sin_plan'
 export function EmptyState({ icon, title, children, action }: { icon?: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
   return (
     <div className="text-center py-10 px-6 max-w-sm mx-auto">
-      {icon && <div className="mx-auto mb-3 grid place-items-center size-14 rounded-full bg-surface-2 text-ink-2">{icon}</div>}
-      <p className="font-extrabold text-lg">{title}</p>
+      {icon && <div className="mx-auto mb-4 grid place-items-center size-16 rounded-2xl bg-hero text-white shadow-glow rotate-[-6deg]">{icon}</div>}
+      <p className="font-display font-bold text-xl">{title}</p>
       {children && <p className="mt-1 text-ink-2">{children}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -204,10 +204,25 @@ export function Avatar({ name, path, size = 44 }: { name: string; path?: string 
   return url ? (
     <img src={url} alt="" width={size} height={size} className="rounded-full object-cover shrink-0" style={{ width: size, height: size }} />
   ) : (
-    <span aria-hidden className="rounded-full bg-ink text-bg font-extrabold grid place-items-center shrink-0 tracking-tight" style={{ width: size, height: size, fontSize: size * 0.36 }}>
+    <span aria-hidden className="rounded-full text-white font-display font-bold grid place-items-center shrink-0" style={{ width: size, height: size, fontSize: size * 0.38, background: avatarBg(name) }}>
       {ini}
     </span>
   )
+}
+
+const AVATAR_BG = [
+  'linear-gradient(135deg,#2d5fff,#7b4dff)',
+  'linear-gradient(135deg,#ff5c39,#d6337a)',
+  'linear-gradient(135deg,#0b8f6a,#2d5fff)',
+  'linear-gradient(135deg,#7b4dff,#d6337a)',
+  'linear-gradient(135deg,#c2410c,#ff5c39)',
+  'linear-gradient(135deg,#1f2a7a,#2d5fff)',
+]
+/** Color estable por persona: el mismo nombre siempre da el mismo degradado (todos con texto blanco ≥ 4.5:1). */
+function avatarBg(name: string) {
+  let h = 0
+  for (const ch of name) h = (h * 31 + ch.charCodeAt(0)) >>> 0
+  return AVATAR_BG[h % AVATAR_BG.length]
 }
 
 export function useFileUrl(path?: string | null) {
@@ -243,11 +258,11 @@ export function Sheet({ open, onClose, title, children, footer }: { open: boolea
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
       aria-label={title}
-      className="m-0 mt-auto sm:m-auto w-full max-w-none sm:max-w-lg max-h-[92dvh] rounded-t-xl sm:rounded-xl bg-bg text-ink p-0 backdrop:bg-black/50 open:anim-pop"
+      className="m-0 mt-auto sm:m-auto w-full max-w-none sm:max-w-lg max-h-[92dvh] rounded-t-xl sm:rounded-xl bg-bg shadow-2 backdrop:backdrop-blur-sm text-ink p-0 backdrop:bg-black/50 open:anim-pop"
     >
       <div className="flex flex-col max-h-[92dvh]">
         <header className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
-          <h2 className="text-lg font-extrabold">{title}</h2>
+          <h2 className="text-xl font-bold">{title}</h2>
           <IconButton label="Cerrar" onClick={onClose}>
             <X />
           </IconButton>
@@ -278,9 +293,9 @@ export function Toaster() {
     }
   }, [])
   return (
-    <div aria-live="polite" className="fixed z-50 inset-x-0 bottom-24 lg:bottom-6 flex flex-col items-center gap-2 px-4 pointer-events-none">
+    <div aria-live="polite" className="fixed z-50 inset-x-0 bottom-28 lg:bottom-6 flex flex-col items-center gap-2 px-4 pointer-events-none">
       {list.map((t) => (
-        <div key={t.id} role={t.tone === 'error' ? 'alert' : 'status'} className={cx('anim-pop pointer-events-auto flex items-center gap-2 rounded-full px-4 py-3 shadow-2 font-semibold max-w-md', t.tone === 'ok' ? 'bg-ink text-bg' : 'bg-bad text-white dark:text-[#1A1A1A]')}>
+        <div key={t.id} role={t.tone === 'error' ? 'alert' : 'status'} className={cx('anim-pop pointer-events-auto flex items-center gap-2 rounded-full px-4 py-3 shadow-2 font-semibold max-w-md', t.tone === 'ok' ? 'bg-ink text-bg' : 'bg-bad text-white dark:text-[#0c0d1f]')}>
           {t.tone === 'ok' ? <CheckCircle2 aria-hidden className="size-5 shrink-0" /> : <AlertTriangle aria-hidden className="size-5 shrink-0" />}
           {t.text}
         </div>
@@ -293,7 +308,7 @@ export function Toaster() {
 export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs: [T, string][]; value: T; onChange: (v: T) => void; label: string }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 border-b border-line">
+    <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto no-scrollbar -mx-4 px-4 py-1">
       {tabs.map(([v, l], i) => (
         <button
           key={v}
@@ -313,7 +328,7 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
             onChange(tabs[j][0])
             refs.current[j]?.focus()
           }}
-          className={cx('min-h-12 px-3 whitespace-nowrap text-sm font-semibold border-b-3 -mb-px transition-colors', value === v ? 'border-accent text-ink' : 'border-transparent text-ink-2 hover:text-ink')}
+          className={cx('min-h-11 px-4 whitespace-nowrap text-sm font-semibold rounded-full transition-colors', value === v ? 'bg-ink text-bg shadow-1' : 'text-ink-2 hover:text-ink hover:bg-surface-2')}
         >
           {l}
         </button>
@@ -324,13 +339,36 @@ export function Tabs<T extends string>({ tabs, value, onChange, label }: { tabs:
 
 export function PageHeader({ title, subtitle, actions, back }: { title: string; subtitle?: ReactNode; actions?: ReactNode; back?: ReactNode }) {
   return (
-    <header className="pt-4 pb-3 flex items-end gap-3">
+    <header className="pt-6 pb-4 flex items-end gap-3">
       {back}
       <div className="flex-1 min-w-0">
-        <h1 className="text-2xl font-extrabold tracking-tight truncate">{title}</h1>
+        <h1 className="text-3xl font-bold truncate">{title}</h1>
         {subtitle && <div className="text-ink-2 mt-0.5">{subtitle}</div>}
       </div>
       {actions}
     </header>
+  )
+}
+
+/** Número que cuenta hasta su valor al aparecer (sin animación si se reduce el movimiento). */
+export function CountUp({ value, format = (n: number) => String(Math.round(n)), duration = 900 }: { value: number; format?: (n: number) => string; duration?: number }) {
+  const [n, setN] = useState(() => (matchMedia('(prefers-reduced-motion: reduce)').matches ? value : 0))
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setN(value)
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / duration)
+      setN(value * (1 - Math.pow(1 - k, 3)))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [value, duration])
+  return (
+    <>
+      <span aria-hidden>{format(n)}</span>
+      <span className="sr-only">{format(value)}</span>
+    </>
   )
 }

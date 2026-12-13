@@ -1,69 +1,79 @@
-@import '@fontsource/manrope/300.css';
-@import '@fontsource/manrope/500.css';
-@import '@fontsource/manrope/600.css';
-@import '@fontsource/manrope/800.css';
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/geist/index.css';
 @import 'tailwindcss';
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Tokens de marca. Los valores semánticos cambian con el modo; los componentes
-  solo usan los nombres semánticos (bg, surface, ink, accent…), nunca hex sueltos.
+  Sistema visual «Pista»: azul eléctrico de marca + violeta y coral como acentos
+  de energía, lima solo sobre fondos oscuros. Los componentes usan nombres
+  semánticos (bg, surface, ink, accent…), nunca hex sueltos.
 */
 :root {
-  --brand-cream: #f5f3e7;
-  --brand-graphite: #1a1a1a;
   --brand-blue: #2d5fff;
-  --brand-blue-light: #7fa0ff; /* solo sobre fondo oscuro */
-  --brand-line: #d9d5c0;
+  --brand-violet: #7b4dff;
+  --brand-coral: #ff5c39;
+  --brand-lime: #d4ff3a; /* solo sobre fondo oscuro */
+  --brand-night: #10112a;
 
-  --c-bg: var(--brand-cream);
-  --c-surface: #fffdf7;
-  --c-surface-2: #eeebdc;
-  --c-ink: var(--brand-graphite);
-  --c-ink-2: #5e5b4f; /* 6.1:1 sobre crema */
-  --c-line: var(--brand-line); /* separadores decorativos */
-  --c-control: #8f8a70; /* bordes de campos: 3.1:1 (WCAG 1.4.11) */
+  --c-bg: #f2f3f9;
+  --c-surface: #ffffff;
+  --c-surface-2: #e9ebf5;
+  --c-ink: #12132b;
+  --c-ink-2: #555873; /* 6.9:1 sobre blanco */
+  --c-line: #e1e3ef;
+  --c-control: #8a8da6; /* bordes de campos: 3.2:1 */
   --c-accent: var(--brand-blue); /* rellenos con texto blanco: 5:1 */
-  --c-accent-ink: #2450e0; /* texto/enlaces azules sobre crema */
+  --c-accent-ink: #2450e0;
   --c-on-accent: #ffffff;
-  --c-good: #1a6b43;
-  --c-warn: #8a4f00;
-  --c-bad: #b42318;
-  --c-good-bg: #dcefe3;
-  --c-warn-bg: #f6e6c8;
-  --c-bad-bg: #f7dcd7;
-  --c-chart-grid: #e4e0cc;
-  --shadow-1: 0 1px 0 rgb(26 26 26 / 0.04), 0 1px 3px rgb(26 26 26 / 0.06);
-  --shadow-2: 0 8px 28px rgb(26 26 26 / 0.12);
+  --c-accent-2: var(--brand-violet);
+  --c-hot: var(--brand-coral);
+  --c-hot-ink: #c4371a; /* coral como texto: 4.9:1 */
+  --c-lime: var(--brand-lime);
+  --c-night: var(--brand-night);
+  --c-good: #0b7a4b;
+  --c-warn: #9a5800;
+  --c-bad: #c42b1c;
+  --c-good-bg: #d8f5e6;
+  --c-warn-bg: #fff0d1;
+  --c-bad-bg: #ffe2dc;
+  --c-chart-grid: #e6e8f2;
+  --shadow-1: 0 1px 2px rgb(18 19 43 / 0.05), 0 4px 16px -6px rgb(18 19 43 / 0.08);
+  --shadow-2: 0 18px 40px -12px rgb(18 19 43 / 0.28);
+  --shadow-glow: 0 14px 34px -10px rgb(45 95 255 / 0.55);
   color-scheme: light;
 }
 
 .dark {
-  --c-bg: var(--brand-graphite);
-  --c-surface: #242422;
-  --c-surface-2: #2e2e2b;
-  --c-ink: var(--brand-cream);
-  --c-ink-2: #b8b5a5;
-  --c-line: #3a3a36;
-  --c-control: #7a776a;
-  --c-accent: var(--brand-blue-light);
-  --c-accent-ink: var(--brand-blue-light);
-  --c-on-accent: var(--brand-graphite);
-  --c-good: #5bd08f;
-  --c-warn: #f2b65a;
-  --c-bad: #ff8a7a;
-  --c-good-bg: #1d3328;
-  --c-warn-bg: #3a2e19;
-  --c-bad-bg: #3d2320;
-  --c-chart-grid: #34342f;
-  --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
-  --shadow-2: 0 10px 30px rgb(0 0 0 / 0.5);
+  --c-bg: #0c0d1f;
+  --c-surface: #17192f;
+  --c-surface-2: #222542;
+  --c-ink: #f1f2ff;
+  --c-ink-2: #a9acc8;
+  --c-line: #2a2d4b;
+  --c-control: #6d7194;
+  --c-accent: #7f9cff;
+  --c-accent-ink: #9bb1ff;
+  --c-on-accent: #0c0d1f;
+  --c-accent-2: #a58bff;
+  --c-hot: #ff7a5c;
+  --c-hot-ink: #ff977d;
+  --c-good: #4fe0a0;
+  --c-warn: #ffc25a;
+  --c-bad: #ff8a78;
+  --c-good-bg: #12352a;
+  --c-warn-bg: #3a2e14;
+  --c-bad-bg: #40201e;
+  --c-chart-grid: #262947;
+  --shadow-1: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 6px 20px -8px rgb(0 0 0 / 0.6);
+  --shadow-2: 0 18px 40px -10px rgb(0 0 0 / 0.7);
+  --shadow-glow: 0 14px 34px -10px rgb(127 156 255 / 0.45);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Geist Variable', ui-sans-serif, sans-serif;
   --color-bg: var(--c-bg);
   --color-surface: var(--c-surface);
   --color-surface-2: var(--c-surface-2);
@@ -80,11 +90,17 @@
   --color-good-bg: var(--c-good-bg);
   --color-warn-bg: var(--c-warn-bg);
   --color-bad-bg: var(--c-bad-bg);
+  --color-accent-2: var(--c-accent-2);
+  --color-hot: var(--c-hot);
+  --color-hot-ink: var(--c-hot-ink);
+  --color-lime: var(--c-lime);
+  --color-night: var(--c-night);
+  --shadow-glow: var(--shadow-glow);
   /* Radios: jerarquía, no uno solo para todo */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
   --shadow-1: var(--shadow-1);
   --shadow-2: var(--shadow-2);
   /* Escala tipográfica (1.25) */
@@ -106,7 +122,7 @@ html {
   background: var(--c-bg);
   color: var(--c-ink);
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 450;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
 }
@@ -118,6 +134,14 @@ body {
   font-feature-settings: 'tnum';
 }
 @layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+  }
   :focus-visible {
     outline: 3px solid var(--c-accent);
     outline-offset: 2px;
@@ -165,6 +189,7 @@ input[type='number'] {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
@@ -182,4 +207,78 @@ input[type='number'] {
 html {
   scroll-padding-top: 72px;
   scroll-padding-bottom: 110px;
+}
+
+/* ---------- Superficies con carácter ---------- */
+/* Tarjeta «héroe»: degradado azul → violeta con brillo coral */
+.bg-hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgb(255 92 57 / 0.55) 0%, transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgb(123 77 255 / 0.9) 0%, transparent 60%),
+    linear-gradient(135deg, #2d5fff 0%, #4a3dff 55%, #7b4dff 100%);
+  color: #fff;
+}
+.bg-night {
+  background:
+    radial-gradient(70% 60% at 85% 10%, rgb(123 77 255 / 0.45), transparent 60%),
+    radial-gradient(60% 50% at 10% 90%, rgb(45 95 255 / 0.5), transparent 60%),
+    #10112a;
+  color: #fff;
+}
+/* Curvas de nivel: el «pliegue» como motivo gráfico */
+.contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480' fill='none' stroke='white' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M-20 380C80 300 140 420 240 340S400 220 500 280'/%3E%3Cpath d='M-20 340C80 260 140 380 240 300S400 180 500 240'/%3E%3Cpath d='M-20 300C80 220 140 340 240 260S400 140 500 200'/%3E%3Cpath d='M-20 260C80 180 140 300 240 220S400 100 500 160'/%3E%3Cpath d='M-20 220C80 140 140 260 240 180S400 60 500 120'/%3E%3Cpath d='M-20 180C80 100 140 220 240 140S400 20 500 80'/%3E%3Cpath d='M-20 140C80 60 140 180 240 100S400 -20 500 40'/%3E%3Cpath d='M-20 100C80 20 140 140 240 60S400 -60 500 0'/%3E%3C/svg%3E");
+  background-size: 480px 480px;
+  background-repeat: repeat;
+}
+.text-gradient {
+  background: linear-gradient(100deg, var(--c-accent) 0%, var(--c-accent-2) 55%, var(--c-hot) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Movimiento ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.stagger > * {
+  animation: rise 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(n + 7) { animation-delay: 340ms; }
+@keyframes drift {
+  to {
+    background-position: 480px 0;
+  }
+}
+.contours-move {
+  animation: drift 60s linear infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+.lift {
+  transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 180ms, background-color 150ms;
+}
+@media (hover: hover) {
+  .lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+  }
+}
+.lift:active {
+  transform: scale(0.985);
 }
