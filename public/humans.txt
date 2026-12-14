@@ -6,5 +6,5 @@ Ubicación: España
 /* WEB */
 Última actualización: 2026/12/14
 Idioma: Español (es-ES)
-Tipografías: Bricolage Grotesque, Geist
+Tipografía: Geist
 Tecnología: React, TypeScript, Vite, Tailwind CSS, Recharts
