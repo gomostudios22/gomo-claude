@@ -111,7 +111,11 @@ export function demoBackend(): Backend {
       await set('demo:db', db)
     },
     async loadProfile() {
-      return (await get<Profile>('demo:profile')) ?? { ...defaultProfile(DEMO_USER), display_name: 'Laura Méndez', business_name: 'Méndez Nutrición Deportiva', phone: '600000000' }
+      const stored = await get<Profile>('demo:profile')
+      const owner = { display_name: 'Juan Peláez', business_name: 'Peláez Nutrición Deportiva' }
+      // Perfiles de demo guardados con el nombre anterior pasan al del titular
+      if (stored?.display_name === 'Laura Méndez') return { ...stored, ...owner }
+      return stored ?? { ...defaultProfile(DEMO_USER), ...owner, phone: '600000000' }
     },
     async saveProfile(p) {
       await set('demo:profile', p)

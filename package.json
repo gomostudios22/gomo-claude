@@ -1,7 +1,10 @@
 {
   "name": "pliegue",
+  "version": "1.0.0",
+  "description": "Pliegue: app de consulta para nutrición deportiva (mediciones, evolución, agenda y cobros).",
+  "author": "Juan Peláez",
+  "license": "UNLICENSED",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",

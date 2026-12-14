@@ -45,7 +45,10 @@ export default function Layout() {
             </NavLink>
           ))}
         </nav>
-        {demo && <p className="relative mt-auto text-xs text-ink-2 px-3">Modo demostración: datos ficticios guardados solo en este navegador.</p>}
+        <div className="relative mt-auto px-3 space-y-2 text-xs text-ink-2">
+          {demo && <p>Modo demostración: datos ficticios guardados solo en este navegador.</p>}
+          <p>© 2026 Juan Peláez · v1.0</p>
+        </div>
       </aside>
 
       <div className="min-w-0">

@@ -1,0 +1,10 @@
+/* EQUIPO */
+Titular y dirección del proyecto: Juan Peláez
+Consulta: Peláez Nutrición Deportiva
+Ubicación: España
+
+/* WEB */
+Última actualización: 2026/12/14
+Idioma: Español (es-ES)
+Tipografías: Bricolage Grotesque, Geist
+Tecnología: React, TypeScript, Vite, Tailwind CSS, Recharts

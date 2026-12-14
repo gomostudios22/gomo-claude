@@ -9,12 +9,20 @@ export default defineConfig(({ mode }) => ({
   build: mode === 'artefacto' ? { outDir: 'dist-artefacto' } : undefined,
   plugins: [
     react(),
+    mode === 'artefacto' && {
+      name: 'meta-visor',
+      transformIndexHtml: (html: string) =>
+        html.replace(
+          '</title>',
+          '</title>\n    <meta name="claude:search" content="App de consulta de nutrición deportiva de Juan Peláez: atletas, mediciones de pliegues y composición corporal, fotos antes y después, agenda y cobros, con datos ficticios de demostración." />',
+        ),
+    },
     tailwindcss(),
     mode !== 'artefacto' && VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Pliegue · Consulta de nutrición deportiva',
+        name: 'Pliegue · Peláez Nutrición Deportiva',
         short_name: 'Pliegue',
         description: 'Mediciones, evolución, cobros y agenda de tus atletas.',
         lang: 'es-ES',

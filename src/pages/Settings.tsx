@@ -148,6 +148,7 @@ export default function Settings() {
           <LogOut aria-hidden className="size-5" /> Cerrar sesión
         </Button>
       </div>
+      <p className="text-xs text-ink-2 pt-2">Pliegue v1.0 · © 2026 Juan Peláez · Peláez Nutrición Deportiva</p>
     </div>
   )
 }
