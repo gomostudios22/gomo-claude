@@ -1,8 +1,8 @@
 import { ls } from '../lib/platform'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import { Download, LogOut, RotateCcw, Trash2 } from 'lucide-react'
-import { deleteAthleteCompletely, resetDemo, saveProfile, signOut, uploadFile, useDB, useStore } from '../data/store'
+import { Download, LogOut, RotateCcw, Trash2, Sparkles } from 'lucide-react'
+import { deleteAthleteCompletely, loadExample, resetDemo, saveProfile, signOut, uploadFile, useDB, useStore } from '../data/store'
 import { Avatar, Button, Card, PageHeader, Segmented, Select, TextField, toast } from '../components/ui'
 import { fullName } from '../lib/format'
 import { saveFile } from '../lib/platform'
@@ -78,7 +78,7 @@ export default function Settings() {
 
       <Card className="p-4">
         <form onSubmit={saveP} className="space-y-4">
-          <h2 className="font-extrabold">Tu consulta</h2>
+          <h2 className="font-semibold">Tu consulta</h2>
           <div className="flex items-center gap-4">
             <Avatar name={p.business_name || 'Logo'} path={p.logo_path} size={64} />
             <label className="inline-flex items-center min-h-11 px-4 rounded-md border border-control font-semibold text-sm cursor-pointer hover:bg-surface-2 has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-accent">
@@ -96,12 +96,12 @@ export default function Settings() {
       </Card>
 
       <Card className="p-4 space-y-3">
-        <h2 className="font-extrabold">Apariencia</h2>
+        <h2 className="font-semibold">Apariencia</h2>
         <Segmented label="Tema" value={theme} options={[['claro', 'Claro'], ['oscuro', 'Oscuro'], ['sistema', 'Como el sistema']]} onChange={(t) => { setTheme(t); applyTheme(t) }} />
       </Card>
 
       <Card className="p-4 space-y-4">
-        <h2 className="font-extrabold">Datos de un atleta (RGPD)</h2>
+        <h2 className="font-semibold">Datos de un atleta (RGPD)</h2>
         <p className="text-sm text-ink-2">Derecho de acceso y portabilidad: exporta todos sus datos. Derecho de supresión: bórralo todo, incluidas las fotos.</p>
         {db.athletes.length ? (
           <>
@@ -121,7 +121,7 @@ export default function Settings() {
       </Card>
 
       <Card className="p-4 space-y-3">
-        <h2 className="font-extrabold">Copia de seguridad</h2>
+        <h2 className="font-semibold">Copia de seguridad</h2>
         <p className="text-sm text-ink-2">
           {kind === 'supabase' ? 'Supabase hace copias diarias automáticas de la base de datos. Además puedes descargar una copia completa cuando quieras.' : 'En la demo los datos viven solo en este navegador. Descarga una copia si quieres conservarlos.'}
         </p>
@@ -131,7 +131,7 @@ export default function Settings() {
       </Card>
 
       <Card className="p-4 space-y-2">
-        <h2 className="font-extrabold">Legal</h2>
+        <h2 className="font-semibold">Legal</h2>
         <ul className="space-y-1">
           <li><Link className="text-accent-ink font-semibold underline min-h-11 inline-flex items-center" to="/legal/privacidad">Política de privacidad</Link></li>
           <li><Link className="text-accent-ink font-semibold underline min-h-11 inline-flex items-center" to="/legal/aviso">Aviso legal</Link></li>
@@ -140,9 +140,14 @@ export default function Settings() {
 
       <div className="flex flex-wrap gap-3">
         {kind === 'demo' && (
-          <Button variant="secondary" onClick={async () => { if (await ask({ title: '¿Restablecer la demo?', body: 'Se perderán los cambios que hayas hecho.', confirm: 'Restablecer' })) { await resetDemo(); toast.ok('Demo restablecida') } }}>
-            <RotateCcw aria-hidden className="size-5" /> Restablecer la demo
-          </Button>
+          <>
+            <Button variant="secondary" onClick={async () => { if (await ask({ title: '¿Cargar datos de ejemplo?', body: 'Se añaden 10 atletas ficticios para probar la app. Sustituyen a los datos que tengas ahora.', confirm: 'Cargar ejemplo' })) { await loadExample(); toast.ok('Datos de ejemplo cargados') } }}>
+              <Sparkles aria-hidden className="size-5" /> Cargar datos de ejemplo
+            </Button>
+            <Button variant="secondary" onClick={async () => { if (await ask({ title: '¿Borrar todos los datos?', body: 'Se eliminan atletas, mediciones, citas y cobros de este navegador. No se puede deshacer.', confirm: 'Borrar todo', danger: true })) { await resetDemo(); toast.ok('Datos borrados') } }}>
+              <RotateCcw aria-hidden className="size-5" /> Empezar de cero
+            </Button>
+          </>
         )}
         <Button variant="ghost" onClick={() => void signOut()}>
           <LogOut aria-hidden className="size-5" /> Cerrar sesión

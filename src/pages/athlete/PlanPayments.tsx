@@ -45,7 +45,7 @@ export default function PlanPayments({ athlete: a }: { athlete: Athlete }) {
           <div className="flex items-start gap-3">
             <div className="flex-1">
               <p className="text-sm text-ink-2 font-semibold">Plan actual</p>
-              <p className="text-xl font-extrabold num">
+              <p className="text-xl font-semibold num">
                 {PLAN_LABEL[plan.type]} · {fmtEur(plan.amount)}
               </p>
               <p className="text-sm text-ink-2">
@@ -66,7 +66,7 @@ export default function PlanPayments({ athlete: a }: { athlete: Athlete }) {
 
       <section>
         <div className="flex items-center justify-between mb-2">
-          <h2 className="font-extrabold">
+          <h2 className="font-semibold">
             Pagos <span className="text-ink-2 font-medium text-sm num">· {fmtEur(total)} cobrados en total</span>
           </h2>
           <Button variant="ghost" onClick={() => openPay('new')}>

@@ -38,7 +38,7 @@ export const getState = () => state
 window.addEventListener('online', () => setState({ offline: false }))
 window.addEventListener('offline', () => setState({ offline: true }))
 
-const cacheKey = (b: Backend) => `cache:${b.kind}:${b.userId}`
+const cacheKey = (b: Backend) => `cache2:${b.kind}:${b.userId}`
 
 /** Arranca la sesión: carga los datos del backend o, sin conexión, la última copia local. */
 export async function start(backend: Backend) {
@@ -67,9 +67,18 @@ export async function signOut() {
   setState({ backend: null, db: EMPTY_DB, profile: null, status: 'idle' })
 }
 
+/** Borra todos los datos de este navegador y deja la app vacía. */
 export async function resetDemo() {
-  await del('demo:db')
-  await del('demo:profile')
+  await del('local:db')
+  await startDemo()
+}
+
+/** Carga los atletas de ejemplo (ficticios) para enseñar la app. */
+export async function loadExample() {
+  const { buildSeed } = await import('./seed')
+  const seed = await buildSeed()
+  await set('local:db', seed.db)
+  for (const [path, blob] of seed.files) await set('file:' + path, blob)
   await startDemo()
 }
 

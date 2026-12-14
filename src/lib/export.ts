@@ -5,9 +5,9 @@ import { valueOf } from './selectors'
 import type { Athlete, Measurement, Profile } from './types'
 import { verdict } from '../components/metrics'
 
-const CREAM = '#F2F3F9'
-const INK = '#12132B'
-const BLUE = '#2D5FFF'
+const CREAM = '#F7F7F3'
+const INK = '#1B1F1B'
+const BLUE = '#2F6A4F'
 const GOOD = '#1A6B43'
 const BAD = '#B42318'
 const MUTED = '#5E5B4F'
@@ -61,7 +61,7 @@ export interface ShareInput {
 
 /** Imagen 1080×1350 (4:5) para redes sociales. */
 export async function shareImage(p: ShareInput): Promise<Blob> {
-  await document.fonts.load('700 40px "Bricolage Grotesque Variable"')
+  await document.fonts.load('700 40px "Geist Variable"')
   await document.fonts.load('500 20px "Geist Variable"')
   const W = 1080
   const H = 1350
@@ -74,7 +74,7 @@ export async function shareImage(p: ShareInput): Promise<Blob> {
 
   const pad = 64
   ctx.fillStyle = INK
-  ctx.font = '700 52px "Bricolage Grotesque Variable"'
+  ctx.font = '700 52px "Geist Variable"'
   ctx.fillText(p.showName ? p.athlete.first_name : 'Antes y después', pad, 112)
   ctx.font = '500 28px "Geist Variable"'
   ctx.fillStyle = MUTED
@@ -121,7 +121,7 @@ export async function shareImage(p: ShareInput): Promise<Blob> {
     const diff = vb - va
     const v = verdict(m.group, m.key, p.athlete.goal, diff)
     ctx.fillStyle = v === 'mejor' ? GOOD : v === 'peor' ? BAD : INK
-    ctx.font = '700 64px "Bricolage Grotesque Variable"'
+    ctx.font = '700 64px "Geist Variable"'
     const big = fmtSigned(diff, def.decimals)
     ctx.fillText(big, x, top + 76)
     const bigW = ctx.measureText(big).width
@@ -136,7 +136,7 @@ export async function shareImage(p: ShareInput): Promise<Blob> {
   ctx.fillStyle = INK
   ctx.fillRect(0, H - 96, W, 96)
   ctx.fillStyle = CREAM
-  ctx.font = '700 30px "Bricolage Grotesque Variable"'
+  ctx.font = '700 30px "Geist Variable"'
   ctx.fillText(p.profile?.business_name || 'Nutrición deportiva', pad, H - 38)
   ctx.fillStyle = '#7FA0FF'
   ctx.beginPath()

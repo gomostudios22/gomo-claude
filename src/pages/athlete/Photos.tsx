@@ -46,7 +46,7 @@ export default function Photos({ athlete: a }: { athlete: Athlete }) {
       ) : (
         sessions.map(([date, views]) => (
           <section key={date}>
-            <h2 className="font-extrabold mb-2">{fmtDate(date)}</h2>
+            <h2 className="font-semibold mb-2">{fmtDate(date)}</h2>
             <div className="grid grid-cols-3 gap-2">
               {(['frontal', 'lateral', 'espalda'] as const).map((v) => (
                 <figure key={v} className="m-0">

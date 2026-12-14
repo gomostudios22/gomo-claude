@@ -121,7 +121,7 @@ export default function AthleteForm() {
 
         {/* Consentimiento RGPD */}
         <fieldset className={'rounded-lg border p-4 ' + (err('consent') ? 'border-bad border-2' : 'border-line bg-surface')}>
-          <legend className="px-1 font-extrabold">Consentimiento de datos de salud</legend>
+          <legend className="px-1 font-semibold">Consentimiento de datos de salud</legend>
           <label className="flex items-start gap-3 min-h-11 cursor-pointer">
             <input type="checkbox" className="mt-1 size-5 accent-[var(--c-accent)] shrink-0" checked={!!a.consent_at} onChange={(e) => up('consent_at', e.target.checked ? todayISO() : null)} />
             <span>El atleta ha firmado por escrito el consentimiento para el tratamiento de sus datos de salud y fotografías (art. 9 RGPD).</span>

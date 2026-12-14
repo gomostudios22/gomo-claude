@@ -80,7 +80,7 @@ export default function Agenda() {
         <IconButton label="Anterior" onClick={() => move(-1)}>
           <ChevronLeft />
         </IconButton>
-        <h2 className="flex-1 text-center font-extrabold first-letter:uppercase" aria-live="polite">
+        <h2 className="flex-1 text-center font-semibold first-letter:uppercase" aria-live="polite">
           {title}
         </h2>
         <IconButton label="Siguiente" onClick={() => move(1)}>
@@ -110,7 +110,7 @@ export default function Agenda() {
             return (
               <section key={d.toISOString()} aria-label={d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric' })}>
                 <button onClick={() => { setCursor(d); setView('dia') }} className={cx('w-full text-left min-h-11 font-semibold flex items-baseline gap-2 lg:block', today && 'text-accent-ink')}>
-                  <span className="first-letter:uppercase">{d.toLocaleDateString('es-ES', { weekday: 'short' })}</span> <span className="num text-xl font-extrabold">{d.getDate()}</span>
+                  <span className="first-letter:uppercase">{d.toLocaleDateString('es-ES', { weekday: 'short' })}</span> <span className="num text-xl font-semibold">{d.getDate()}</span>
                   <span className="text-ink-2 text-sm font-medium lg:hidden">{list.length ? `${list.length} citas` : 'libre'}</span>
                 </button>
                 {list.length > 0 && <ol className="space-y-1.5 mt-1">{list.map((a) => item(a, true))}</ol>}
@@ -143,7 +143,7 @@ export default function Agenda() {
                     className={cx('aspect-square min-h-11 rounded-md flex flex-col items-center justify-center gap-1 num hover:bg-surface-2', !inMonth && 'opacity-40', today && 'ring-2 ring-accent', list.length > 0 && 'bg-surface border border-line')}
                   >
                     <span className="font-semibold">{d.getDate()}</span>
-                    {list.length > 0 && <span className="text-[11px] font-extrabold text-accent-ink leading-none">{list.length}</span>}
+                    {list.length > 0 && <span className="text-[11px] font-semibold text-accent-ink leading-none">{list.length}</span>}
                   </button>
                 )
               })
@@ -153,7 +153,7 @@ export default function Agenda() {
       )}
 
       <section aria-labelledby="avisos" className="pt-2">
-        <h2 id="avisos" className="font-extrabold mb-2 flex items-center gap-2">
+        <h2 id="avisos" className="font-semibold mb-2 flex items-center gap-2">
           <AlertCircle aria-hidden className="size-5 text-warn" /> Sin medición en más de {profile?.stale_weeks ?? 6} semanas
         </h2>
         {stale.length === 0 ? (

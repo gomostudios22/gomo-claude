@@ -142,7 +142,7 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
                       {d.label} <span className="text-ink-2 text-xs">{d.unit}</span>
                     </th>
                     <td className="py-2.5 text-right text-ink-2 hidden sm:table-cell">{fmtNum(va, d.decimals)}</td>
-                    <td className="py-2.5 text-right font-extrabold">{fmtNum(vb, d.decimals)}</td>
+                    <td className="py-2.5 text-right font-semibold">{fmtNum(vb, d.decimals)}</td>
                     <td className="py-2.5 text-right">
                       <div className="flex flex-col items-end">
                         <Delta group={group} mkey={d.key} goal={a.goal} from={va} to={vb} size="sm" />
@@ -165,7 +165,7 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
       </Card>
 
       <Card className="p-4 space-y-4">
-        <h2 className="font-extrabold">Fotos</h2>
+        <h2 className="font-semibold">Fotos</h2>
         {sessions.length < 2 ? (
           <p className="text-ink-2">Hacen falta dos sesiones de fotos para compararlas. Hazlas desde la pestaña Fotos.</p>
         ) : (
@@ -181,7 +181,7 @@ export default function Compare({ athlete: a }: { athlete: Athlete }) {
       </Card>
 
       <Card className="p-4 space-y-3">
-        <h2 className="font-extrabold">Exportar</h2>
+        <h2 className="font-semibold">Exportar</h2>
         <div className="flex flex-col gap-1">
           {(
             [

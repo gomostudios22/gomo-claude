@@ -19,7 +19,7 @@ export default function PhotoCompare({ before, after, beforeDate, afterDate, blu
         {face}
       </div>
       <div aria-hidden className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_0_1px_rgba(0,0,0,.25)]" style={{ left: `${pos}%` }}>
-        <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-11 rounded-full bg-white text-[#12132B] grid place-items-center font-extrabold shadow-2">⇆</span>
+        <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 size-11 rounded-full bg-white text-[#12132B] grid place-items-center font-semibold shadow-2">⇆</span>
       </div>
       <span className="absolute top-2 left-2 rounded-full bg-[#12132B]/80 text-[#FFFFFF] text-xs font-semibold px-2.5 py-1">Antes · {fmtDate(beforeDate)}</span>
       <span className="absolute top-2 right-2 rounded-full bg-[#12132B]/80 text-[#FFFFFF] text-xs font-semibold px-2.5 py-1">Después · {fmtDate(afterDate)}</span>

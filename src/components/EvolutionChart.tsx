@@ -67,12 +67,8 @@ export default function EvolutionChart({ measurements, group, mkey, height = 220
             <AreaChart data={data} margin={{ top: 16, right: 40, bottom: 4, left: 0 }}>
               <defs>
                 <linearGradient id="evo-fill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor={c.accent2} stopOpacity={0.35} />
+                  <stop offset="0%" stopColor={c.accent} stopOpacity={0.18} />
                   <stop offset="100%" stopColor={c.accent} stopOpacity={0} />
-                </linearGradient>
-                <linearGradient id="evo-stroke" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor={c.accent} />
-                  <stop offset="100%" stopColor={c.accent2} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke={c.grid} vertical={false} />
@@ -95,8 +91,8 @@ export default function EvolutionChart({ measurements, group, mkey, height = 220
                   )
                 }}
               />
-              <Area type="monotone" dataKey="v" stroke="url(#evo-stroke)" strokeWidth={3} fill="url(#evo-fill)" dot={{ r: 4, fill: c.accent2, stroke: c.surface, strokeWidth: 2 }} activeDot={{ r: 6, stroke: c.surface, strokeWidth: 2 }} isAnimationActive={!matchMedia('(prefers-reduced-motion: reduce)').matches} />
-              <ReferenceDot x={last.date} y={last.v} r={0} label={{ value: fmtNum(last.v, def.decimals), position: 'right', fill: c.ink, fontSize: 14, fontWeight: 700, fontFamily: 'Bricolage Grotesque Variable' }} />
+              <Area type="monotone" dataKey="v" stroke={c.accent} strokeWidth={2} fill="url(#evo-fill)" dot={{ r: 4, fill: c.accent, stroke: c.surface, strokeWidth: 2 }} activeDot={{ r: 6, stroke: c.surface, strokeWidth: 2 }} isAnimationActive={!matchMedia('(prefers-reduced-motion: reduce)').matches} />
+              <ReferenceDot x={last.date} y={last.v} r={0} label={{ value: fmtNum(last.v, def.decimals), position: 'right', fill: c.ink, fontSize: 13, fontWeight: 600 }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

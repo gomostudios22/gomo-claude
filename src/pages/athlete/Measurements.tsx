@@ -27,7 +27,7 @@ export default function Measurements({ athlete: a }: { athlete: Athlete }) {
           <li key={m.id}>
             <Link to={`/atletas/${a.id}/mediciones/${m.id}`} className="block bg-surface rounded-lg border border-line p-4 hover:bg-surface-2">
               <div className="flex items-center gap-2">
-                <p className="font-extrabold flex-1">{fmtDate(m.measured_at)}</p>
+                <p className="font-semibold flex-1">{fmtDate(m.measured_at)}</p>
                 <span className="text-sm text-ink-2">
                   {METHOD_LABEL[m.method]}
                   {m.formula !== 'manual' && ` · ${formulaById(m.formula)?.short}`}
@@ -39,7 +39,7 @@ export default function Measurements({ athlete: a }: { athlete: Athlete }) {
                   <div key={k}>
                     <dt className="text-xs text-ink-2">{l}</dt>
                     <dd className="num">
-                      <span className="font-extrabold text-lg">{fmtNum(valueOf(m, 'composition', k))}</span> <span className="text-xs text-ink-2">{u}</span>
+                      <span className="font-semibold text-lg">{fmtNum(valueOf(m, 'composition', k))}</span> <span className="text-xs text-ink-2">{u}</span>
                     </dd>
                     {prev && <dd><Delta group="composition" mkey={k} goal={a.goal} from={valueOf(prev, 'composition', k)} to={valueOf(m, 'composition', k)} size="sm" /></dd>}
                   </div>

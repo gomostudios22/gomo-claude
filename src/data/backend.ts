@@ -87,28 +87,22 @@ export function demoBackend(): Backend {
     kind: 'demo',
     userId: DEMO_USER,
     async loadAll() {
-      let db = await get<DB>('demo:db')
-      if (!db) {
-        const { buildSeed } = await import('./seed')
-        const seed = await buildSeed()
-        db = seed.db
-        await set('demo:db', db)
-        for (const [path, blob] of seed.files) await set('file:' + path, blob)
-      }
+      // Empieza sin datos: los ejemplos solo se cargan si se piden desde Ajustes
+      const db = (await get<DB>('local:db')) ?? EMPTY_DB
       return { ...EMPTY_DB, ...db }
     },
     async upsert(table, row) {
-      const db = (await get<DB>('demo:db')) ?? EMPTY_DB
+      const db = (await get<DB>('local:db')) ?? EMPTY_DB
       const list = db[table] as unknown as { id: string }[]
       const i = list.findIndex((r) => r.id === row.id)
       if (i >= 0) list[i] = row
       else list.push(row)
-      await set('demo:db', db)
+      await set('local:db', db)
     },
     async remove(table, id) {
-      const db = (await get<DB>('demo:db')) ?? EMPTY_DB
+      const db = (await get<DB>('local:db')) ?? EMPTY_DB
       ;(db as unknown as Record<string, { id: string }[]>)[table] = (db[table] as unknown as { id: string }[]).filter((r) => r.id !== id)
-      await set('demo:db', db)
+      await set('local:db', db)
     },
     async loadProfile() {
       const stored = await get<Profile>('demo:profile')

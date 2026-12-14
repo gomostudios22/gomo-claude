@@ -50,7 +50,7 @@ export default function Athletes() {
         title="Atletas"
         subtitle={<span className="num">{rows.length} de {db.athletes.length}</span>}
         actions={
-          <Link to="/atletas/nuevo" className="hidden sm:inline-flex items-center gap-2 min-h-11 px-5 rounded-full bg-hero text-white font-semibold shadow-glow lift">
+          <Link to="/atletas/nuevo" className="hidden sm:inline-flex items-center gap-2 min-h-11 px-5 rounded-md bg-accent text-on-accent font-medium">
             <Plus aria-hidden className="size-5" /> Nuevo atleta
           </Link>
         }
@@ -62,7 +62,7 @@ export default function Athletes() {
           <label htmlFor="buscar" className="sr-only">
             Buscar atleta
           </label>
-          <input id="buscar" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o deporte" className="w-full min-h-13 rounded-full bg-surface shadow-1 border border-control pl-11 pr-11 text-base focus:outline-none focus-visible:outline-3 focus-visible:outline-accent" />
+          <input id="buscar" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar por nombre o deporte" className="w-full min-h-12 rounded-md bg-surface border border-control pl-11 pr-11 text-base focus:outline-none focus-visible:outline-3 focus-visible:outline-accent" />
           {q && (
             <button onClick={() => setQ('')} aria-label="Borrar búsqueda" className="absolute right-1 top-1/2 -translate-y-1/2 size-11 grid place-items-center text-ink-2">
               <X className="size-5" />
@@ -99,13 +99,13 @@ export default function Athletes() {
           {db.athletes.length ? 'Prueba con otro nombre o quita algún filtro.' : 'Da de alta a tu primer atleta para empezar a registrar mediciones.'}
         </EmptyState>
       ) : (
-        <ul className="grid gap-3 lg:grid-cols-2 stagger">
+        <ul className="grid gap-2 lg:grid-cols-2">
           {rows.map(({ a, last, pay, next }) => (
             <li key={a.id}>
-              <Link to={`/atletas/${a.id}`} className={cx('flex items-center gap-3 bg-surface rounded-lg border p-3 min-h-18 shadow-1 lift', a.active ? 'border-line/70' : 'border-dashed border-control')}>
+              <Link to={`/atletas/${a.id}`} className={cx('flex items-center gap-3 bg-surface rounded-lg border p-3 min-h-18 lift', a.active ? 'border-line' : 'border-dashed border-control')}>
                 <Avatar name={fullName(a)} path={a.photo_path} size={48} />
                 <div className="min-w-0 flex-1">
-                  <p className="font-display text-lg font-bold leading-tight truncate">{fullName(a)}</p>
+                  <p className="font-medium truncate">{fullName(a)}</p>
                   <p className="text-sm text-ink-2 truncate">
                     {a.sport} · {GOAL_LABEL[a.goal]}
                   </p>
@@ -121,7 +121,7 @@ export default function Athletes() {
         </ul>
       )}
 
-      <Link to="/atletas/nuevo" aria-label="Nuevo atleta" className="sm:hidden fixed right-4 bottom-[6.5rem] z-30 size-14 rounded-full bg-hero text-white grid place-items-center shadow-glow active:scale-95 transition">
+      <Link to="/atletas/nuevo" aria-label="Nuevo atleta" className="sm:hidden fixed right-4 bottom-24 z-30 size-14 rounded-full bg-accent text-on-accent grid place-items-center shadow-2 active:scale-95 transition">
         <Plus className="size-7" />
       </Link>
     </div>

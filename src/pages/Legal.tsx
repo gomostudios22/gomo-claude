@@ -12,7 +12,7 @@ export default function Legal() {
     <article className="max-w-[68ch] pb-10">
       <PageHeader title={privacidad ? 'Política de privacidad' : 'Aviso legal'} back={<Link to="/ajustes" aria-label="Volver" className="size-11 grid place-items-center rounded-md hover:bg-surface-2"><ArrowLeft /></Link>} />
       <p className="rounded-md bg-warn-bg text-warn font-semibold p-3 text-sm mb-5">Plantilla básica orientativa. Revísala con un profesional y completa los datos entre corchetes antes de usarla con atletas reales.</p>
-      <div className="space-y-4 leading-relaxed [&_h2]:font-extrabold [&_h2]:text-lg [&_h2]:mt-6">
+      <div className="space-y-4 leading-relaxed [&_h2]:font-semibold [&_h2]:text-lg [&_h2]:mt-6">
         {privacidad ? (
           <>
             <h2>Responsable del tratamiento</h2>

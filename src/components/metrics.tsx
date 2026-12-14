@@ -38,12 +38,11 @@ export function MetricCard({ group, mkey, goal, value, previous, date, prevDate,
     <Comp
       onClick={onClick}
       aria-pressed={onClick ? !!selected : undefined}
-      className={cx('relative overflow-hidden text-left rounded-lg p-4 flex flex-col gap-1 min-w-0 lift', selected ? 'dark bg-night text-ink ring-2 ring-accent shadow-2' : 'bg-surface border border-line/70 shadow-1')}
+      className={cx('relative overflow-hidden text-left rounded-lg p-4 flex flex-col gap-1 min-w-0 lift', selected ? 'bg-accent-soft border border-accent' : 'bg-surface border border-line')}
     >
-      {selected && <span aria-hidden className="absolute -right-6 -top-6 size-20 rounded-full bg-hero opacity-90 blur-[2px]" />}
       <span className="relative text-sm text-ink-2 font-semibold">{def.label}</span>
       <span className="num leading-none">
-        <span className="font-display text-[2.1rem] font-bold tracking-tight">{fmtNum(value, def.decimals)}</span>
+        <span className="text-3xl font-semibold tracking-tight">{fmtNum(value, def.decimals)}</span>
         <span className="ml-1 text-sm text-ink-2 font-semibold">{def.unit}</span>
       </span>
       <Delta group={group} mkey={mkey} goal={goal} from={previous} to={value} size="sm" />
@@ -62,7 +61,7 @@ export function useThemeColors() {
   const read = () => {
     const cs = getComputedStyle(document.documentElement)
     const v = (n: string) => cs.getPropertyValue(n).trim()
-    return { accent2: v('--c-accent-2'), hot: v('--c-hot'), accent: v('--c-accent'), ink: v('--c-ink'), ink2: v('--c-ink-2'), grid: v('--c-chart-grid'), surface: v('--c-surface'), line: v('--c-line') }
+    return { accent: v('--c-accent'), ink: v('--c-ink'), ink2: v('--c-ink-2'), grid: v('--c-chart-grid'), surface: v('--c-surface'), line: v('--c-line') }
   }
   const [c, setC] = useState(read)
   useEffect(() => {

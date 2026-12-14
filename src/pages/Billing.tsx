@@ -101,7 +101,7 @@ export default function Billing() {
             <IconButton label="Mes anterior" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}>
               <ChevronLeft />
             </IconButton>
-            <h2 className="flex-1 text-center font-extrabold first-letter:uppercase" aria-live="polite">
+            <h2 className="flex-1 text-center font-semibold first-letter:uppercase" aria-live="polite">
               {fmtMonth(month)}
             </h2>
             <IconButton label="Mes siguiente" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}>
@@ -121,7 +121,7 @@ export default function Billing() {
                   <PaymentBadge status={k} small />
                   <span className="sr-only">{l}</span>
                 </dt>
-                <dd className="num text-xl font-extrabold mt-1.5">{fmtEur(totals[k])}</dd>
+                <dd className="num text-xl font-semibold mt-1.5">{fmtEur(totals[k])}</dd>
               </Card>
             ))}
           </dl>
@@ -134,7 +134,7 @@ export default function Billing() {
                 if (!list.length) return null
                 return (
                   <section key={st}>
-                    <h3 className="font-extrabold mb-2">
+                    <h3 className="font-semibold mb-2">
                       {st === 'pagado' ? 'Han pagado' : st === 'pendiente' ? 'Pendientes' : 'Vencidos'} <span className="text-ink-2 font-medium num">({list.length})</span>
                     </h3>
                     <ul className="space-y-2">{list.map(row)}</ul>
@@ -158,14 +158,14 @@ export default function Billing() {
                 <Card className={cx('p-4', d.days > 30 && 'border-bad border-2')} as="article">
                   <div className="flex items-start gap-3">
                     <div className="flex-1 min-w-0">
-                      <Link to={`/atletas/${d.athlete.id}?tab=pagos`} className="font-extrabold text-lg hover:underline">
+                      <Link to={`/atletas/${d.athlete.id}?tab=pagos`} className="font-semibold text-lg hover:underline">
                         {fullName(d.athlete)}
                       </Link>
                       <p className="text-sm text-ink-2 num">
                         {d.payments.length} {d.payments.length === 1 ? 'pago vencido' : 'pagos vencidos'} · el más antiguo hace <span className="font-semibold text-ink">{d.days} días</span>
                       </p>
                     </div>
-                    <p className="num text-xl font-extrabold text-bad">{fmtEur(d.total)}</p>
+                    <p className="num text-xl font-semibold text-bad">{fmtEur(d.total)}</p>
                   </div>
                   <div className="flex gap-2 mt-3">
                     {d.athlete.phone && (
@@ -185,7 +185,7 @@ export default function Billing() {
 
       {vista === 'ingresos' && (
         <Card className="p-4">
-          <h2 className="font-extrabold">Ingresos cobrados por mes</h2>
+          <h2 className="font-semibold">Ingresos cobrados por mes</h2>
           <p className="text-sm text-ink-2 num">Últimos 6 meses · {fmtEur(income.reduce((s, x) => s + x.total, 0))} en total</p>
           <div className="h-64 mt-3 -ml-2" role="img" aria-label={'Ingresos: ' + income.map((x) => `${x.label} ${fmtEur(x.total)}`).join(', ')}>
             <ResponsiveContainer width="100%" height="100%">

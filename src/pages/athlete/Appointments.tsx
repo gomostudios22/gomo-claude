@@ -30,8 +30,8 @@ export default function Appointments({ athlete: a }: { athlete: Athlete }) {
     <div className="space-y-5">
       <Button variant="secondary" onClick={() => setEdit('new')}><CalendarPlus aria-hidden className="size-5" /> Nueva cita</Button>
       {list.length === 0 && <EmptyState title="Sin citas" >Programa la próxima medición o seguimiento.</EmptyState>}
-      {upcoming.length > 0 && <section><h2 className="font-extrabold mb-2">Próximas</h2><ul className="space-y-2">{upcoming.map(row)}</ul></section>}
-      {past.length > 0 && <section><h2 className="font-extrabold mb-2">Anteriores</h2><ul className="space-y-2">{past.slice(0, 10).map(row)}</ul></section>}
+      {upcoming.length > 0 && <section><h2 className="font-semibold mb-2">Próximas</h2><ul className="space-y-2">{upcoming.map(row)}</ul></section>}
+      {past.length > 0 && <section><h2 className="font-semibold mb-2">Anteriores</h2><ul className="space-y-2">{past.slice(0, 10).map(row)}</ul></section>}
       <AppointmentSheet open={edit !== null} appointment={edit === 'new' ? null : edit} athleteId={a.id} onClose={() => setEdit(null)} />
     </div>
   )

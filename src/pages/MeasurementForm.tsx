@@ -173,7 +173,7 @@ export default function MeasurementForm() {
                   <div>
                     <p className="text-sm font-semibold mb-1.5">{d.label}</p>
                     <div className="rounded-md bg-surface-2 min-h-14 px-3 flex items-baseline pt-3 num">
-                      <span className="text-2xl font-extrabold">{fmtNum(fat.fat_pct, 1)}</span>
+                      <span className="text-2xl font-semibold">{fmtNum(fat.fat_pct, 1)}</span>
                       <span className="ml-2 text-sm text-ink-2 font-semibold">%</span>
                     </div>
                     <p className="mt-1 text-sm text-ink-2">{fat.fat_pct != null ? `Calculado con ${formulaById(m.formula)!.short}` : 'Faltan pliegues'}</p>
@@ -207,7 +207,7 @@ export default function MeasurementForm() {
           <ArrowLeft />
         </IconButton>
         <div className="flex-1 min-w-0">
-          <h1 className="text-lg font-extrabold truncate">{existing ? 'Editar medición' : 'Nueva medición'}</h1>
+          <h1 className="text-lg font-semibold truncate">{existing ? 'Editar medición' : 'Nueva medición'}</h1>
           <p className="text-sm text-ink-2 truncate">
             {fullName(athlete)} · {age} años · {athlete.sex === 'mujer' ? 'Mujer' : 'Hombre'}
           </p>
@@ -280,7 +280,7 @@ export default function MeasurementForm() {
                   <p className="text-sm text-ink-2">{formula.name}</p>
                   {fat?.fat_pct != null ? (
                     <p className="num">
-                      <span className="text-2xl font-extrabold">{fmtNum(fat.fat_pct, 1)} %</span> <span className="text-ink-2">de grasa · Σ {fmtNum(fat.sum, 1)} mm</span>
+                      <span className="text-2xl font-semibold">{fmtNum(fat.fat_pct, 1)} %</span> <span className="text-ink-2">de grasa · Σ {fmtNum(fat.sum, 1)} mm</span>
                     </p>
                   ) : (
                     <p className="font-semibold">Faltan {fat?.missing.length} de {sites.length} pliegues</p>
@@ -305,7 +305,7 @@ export default function MeasurementForm() {
                   return (
                     <div key={k}>
                       <dt className="text-xs text-ink-2">{d.label}</dt>
-                      <dd className="font-extrabold text-lg">
+                      <dd className="font-semibold text-lg">
                         {fmtNum(composition[k], 1)} <span className="text-xs text-ink-2 font-semibold">{d.unit}</span>
                       </dd>
                     </div>
@@ -331,7 +331,7 @@ export default function MeasurementForm() {
               </div>
             )}
             <Card className="p-4" as="div">
-              <p className="font-extrabold">
+              <p className="font-semibold">
                 {fmtDate(m.measured_at)} · {METHOD_LABEL[m.method]}
                 {final.formula !== 'manual' && ` · ${formulaById(final.formula)!.short}`}
               </p>
@@ -348,7 +348,7 @@ export default function MeasurementForm() {
               if (!rows.length) return null
               return (
                 <section key={group}>
-                  <h2 className="font-extrabold mb-1">{title}</h2>
+                  <h2 className="font-semibold mb-1">{title}</h2>
                   <table className="w-full text-sm num">
                     <thead className="sr-only">
                       <tr>
@@ -363,7 +363,7 @@ export default function MeasurementForm() {
                           <th scope="row" className="py-2 text-left font-medium">
                             {d.label}
                           </th>
-                          <td className="py-2 text-right font-extrabold">
+                          <td className="py-2 text-right font-semibold">
                             {fmtNum(valueOf(final, group, d.key), d.decimals)} <span className="text-ink-2 font-semibold text-xs">{d.unit}</span>
                           </td>
                           <td className="py-2 text-right w-36">
